@@ -158,7 +158,7 @@ idf.py build
 - `build/esp32s3_budget_router.bin`：仅 app；刷到 `0x10000`；
 - `build/bootloader/bootloader.bin`：刷到 `0x0`；
 - `build/partition_table/partition-table.bin`：刷到 `0x8000`；
-- `idf.py -p COM5 merge-bin -o build/esp32s3-budget-router.bin` 可生成合并镜像（先编译）。
+- `idf.py merge-bin -o esp32s3-budget-router.bin` 可生成合并镜像（先编译；命令在 `build/` 内执行，输出位于 `build/esp32s3-budget-router.bin`）。
 
 常规 `idf.py -p COM5 flash` 会分别刷 bootloader、分区表和 app，通常保留 NVS 配置；`idf.py erase-flash` 或合并镜像会清空配置。改分区表时请自行保留 NVS 或重新配置。
 

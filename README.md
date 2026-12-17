@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-0d6b52.svg)](LICENSE)
 ![ESP-IDF](https://img.shields.io/badge/ESP--IDF-6.1.1-1b2b27.svg)
 ![Target](https://img.shields.io/badge/target-ESP32--S3-e3a34a.svg)
+[![Build firmware](https://github.com/Auka114514/esp32s3-budget-router/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Auka114514/esp32s3-budget-router/actions/workflows/build.yml)
 
 > **30 秒版本**：给开发板刷入固件 → 上电 → 连接开放热点 `S3-Router-Setup` → 浏览器打开 `http://192.168.77.1` → 选上游 Wi‑Fi、设下游 Wi‑Fi 和密码 → 保存重启，开始上网。
 

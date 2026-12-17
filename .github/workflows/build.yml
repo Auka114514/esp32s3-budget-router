@@ -23,7 +23,9 @@ jobs:
           esp_idf_version: v6.1.1
           target: esp32s3
           path: firmware
-          command: idf.py build && idf.py merge-bin -o build/esp32s3-budget-router.bin
+          # idf.py merge-bin runs from the build directory; a relative output
+          # therefore lands at firmware/build/esp32s3-budget-router.bin.
+          command: idf.py build && idf.py merge-bin -o esp32s3-budget-router.bin
 
       - name: Create checksum
         working-directory: firmware/build
