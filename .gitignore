@@ -1,0 +1,19 @@
+# ESP-IDF build outputs and local configuration
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+firmware/dependencies.lock
+firmware/compile_commands.json
+
+# Local release staging and test output
+dist/
+release/
+tests/artifacts/
+*.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

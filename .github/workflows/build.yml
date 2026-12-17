@@ -1,0 +1,42 @@
+name: Build firmware
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with ESP-IDF v6.1.1
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v6.1.1
+          target: esp32s3
+          path: firmware
+          command: idf.py build && idf.py merge-bin -o build/esp32s3-budget-router.bin
+
+      - name: Create checksum
+        working-directory: firmware/build
+        run: sha256sum esp32s3-budget-router.bin > esp32s3-budget-router.bin.sha256
+
+      - name: Upload firmware artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: esp32s3-budget-router-firmware
+          if-no-files-found: error
+          path: |
+            firmware/build/esp32s3-budget-router.bin
+            firmware/build/esp32s3-budget-router.bin.sha256
+            firmware/build/esp32s3_budget_router.bin
+            firmware/build/bootloader/bootloader.bin
+            firmware/build/partition_table/partition-table.bin

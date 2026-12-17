@@ -1,0 +1,44 @@
+menu "S3 Budget Router"
+
+    config ROUTER_WIFI_COUNTRY
+        string "Wi-Fi regulatory country code"
+        default "CN"
+        help
+            ISO 3166 alpha-2 country code used for Wi-Fi channel rules.
+            Examples: CN, US, DE, JP. Use the code for the country where
+            the device is operated. The world-safe default is "01".
+            If this value is rejected by the driver, the firmware logs a
+            warning and continues with the driver default.
+
+    config ROUTER_DEFAULT_LAN_SSID
+        string "Suggested LAN SSID in the first-run form"
+        default "S3-Router"
+        help
+            Pre-filled LAN SSID shown during first-run setup. It is not
+            used until the user saves the setup form.
+
+    config ROUTER_SETUP_SSID
+        string "Open setup AP SSID"
+        default "S3-Router-Setup"
+        help
+            The first boot, before any configuration has been saved, exposes
+            this open access point so the user can reach the setup page at
+            http://192.168.77.1. After setup is saved this AP is removed.
+
+    config ROUTER_MAX_CLIENTS
+        int "Maximum associated LAN Wi-Fi clients"
+        range 1 10
+        default 8
+        help
+            SoftAP association limit. All clients share one 2.4 GHz radio,
+            so a larger number is not necessarily better.
+
+    config ROUTER_FALLBACK_DNS
+        string "Fallback DNS server (IPv4)"
+        default "223.5.5.5"
+        help
+            Used for the LAN DHCP DNS option only if the upstream DHCP
+            server does not provide an IPv4 DNS address. Set a resolver
+            appropriate for your region, for example 1.1.1.1 or 9.9.9.9.
+
+endmenu
