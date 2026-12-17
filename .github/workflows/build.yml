@@ -25,11 +25,7 @@ jobs:
           path: firmware
           # idf.py merge-bin runs from the build directory; a relative output
           # therefore lands at firmware/build/esp32s3-budget-router.bin.
-          command: idf.py build && idf.py merge-bin -o esp32s3-budget-router.bin
-
-      - name: Create checksum
-        working-directory: firmware/build
-        run: sha256sum esp32s3-budget-router.bin > esp32s3-budget-router.bin.sha256
+          command: idf.py build && idf.py merge-bin -o esp32s3-budget-router.bin && sha256sum build/esp32s3-budget-router.bin > build/esp32s3-budget-router.bin.sha256
 
       - name: Upload firmware artifacts
         uses: actions/upload-artifact@v4
